@@ -145,7 +145,7 @@ export function SiteHeader({ categories, settings }: SiteHeaderProps) {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Primary navigation">
           <Link
             href="/"
             className="px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:text-[var(--color-emerald)] rounded-md transition-colors"
@@ -304,7 +304,7 @@ export function SiteHeader({ categories, settings }: SiteHeaderProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-ink)] hover:bg-[var(--color-stone)] cursor-pointer"
+            className="xl:hidden w-11 h-11 inline-flex items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-ink)] hover:bg-[var(--color-stone)] cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -358,7 +358,7 @@ export function SiteHeader({ categories, settings }: SiteHeaderProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] max-h-[calc(100vh-110px)] overflow-y-auto">
+        <div className="xl:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain">
           <nav className="nx-container py-4 flex flex-col gap-1" aria-label="Mobile navigation">
             <Link
               href="/"

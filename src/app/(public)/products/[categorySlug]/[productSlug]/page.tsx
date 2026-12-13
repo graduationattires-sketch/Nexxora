@@ -224,14 +224,14 @@ export default async function ProductDetailPage({
                     Manufacturing Details
                   </h3>
                   <div className="rounded-lg border border-[var(--color-border)] overflow-hidden">
-                    <table className="w-full text-sm">
+                    <table className="w-full table-fixed text-sm">
                       <tbody>
                         {Object.entries(product.manufacturingSpecs).map(([k, v]) => (
                           <tr key={k} className="border-b last:border-b-0 border-[var(--color-border)]">
-                            <th className="text-left px-4 py-2.5 bg-[var(--color-stone)] font-medium text-[var(--color-ink)] w-44">
+                            <th className="w-[38%] break-words text-left px-3 py-2.5 bg-[var(--color-stone)] font-medium text-[var(--color-ink)] sm:w-44 sm:px-4">
                               {k}
                             </th>
-                            <td className="px-4 py-2.5 text-[var(--color-ink-secondary)]">{v}</td>
+                            <td className="break-words px-3 py-2.5 text-[var(--color-ink-secondary)] sm:px-4">{v}</td>
                           </tr>
                         ))}
                       </tbody>

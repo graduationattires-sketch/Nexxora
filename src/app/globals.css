@@ -125,6 +125,46 @@ summary:focus-visible {
   background-color: var(--color-stone);
 }
 
+/* The admin stays comfortable on touch screens and narrow browser panes. */
+.nx-admin {
+  min-width: 0;
+}
+.nx-admin :where(button, a, input, select, textarea) {
+  scroll-margin-block: 6rem;
+}
+.nx-admin-input:focus-visible {
+  border-color: var(--color-emerald);
+  outline: 2px solid color-mix(in srgb, var(--color-emerald) 24%, transparent);
+  outline-offset: 1px;
+}
+.nx-admin-icon-button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-ink-secondary);
+}
+.nx-admin-icon-button:hover { background: var(--color-stone); color: var(--color-forest); }
+
+@media (max-width: 639px) {
+  .nx-container { padding-inline: 1rem; }
+  .nx-admin-input { font-size: 16px; }
+  .nx-admin [role="tablist"] { max-width: 100%; }
+  .nx-admin-stat { min-height: 112px; }
+}
+
+@media (max-width: 359px) {
+  .nx-container { padding-inline: 0.875rem; }
+  .nx-btn-primary, .nx-btn-secondary { padding-inline: 1rem; }
+}
+
+@media (pointer: coarse) {
+  .nx-spec-button { min-height: 44px; }
+  .nx-admin button, .nx-admin a { min-height: 44px; }
+}
+
 @keyframes nx-page-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
