@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+.vercel/
+out/
+build/
+
+# Environment
+.env
+.env*.local
+
+# Debug & Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Local dev artifacts / temp
+.impeccable/
+.hallmark/
+scratch/
+*.zip
+
+# Local agent configuration and downloaded skill bundles
+.agents/
+.codex/
+*.zip

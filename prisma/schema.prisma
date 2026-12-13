@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AdminRole {
+  ADMIN
+  EDITOR
+}
+
+enum InquiryType {
+  QUOTE
+  CONTACT
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum EmailNotificationStatus {
+  SENT
+  SKIPPED_NOT_CONFIGURED
+  FAILED
+}
+
+enum StoredFilePurpose {
+  PRODUCT_IMAGE
+  CATEGORY_IMAGE
+  BANNER_IMAGE
+  INQUIRY_ATTACHMENT
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  role         AdminRole      @default(ADMIN)
+  isActive     Boolean        @default(true)
+  sessions     AdminSession[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([email])
+}
+
+model AdminSession {
+  id          String    @id @default(cuid())
+  tokenHash   String    @unique
+  adminUserId String
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  userAgent   String?
+  ipAddress   String?
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id               String    @id @default(cuid())
+  slug             String    @unique
+  name             String
+  shortDescription String
+  description      String
+  imageUrl         String?
+  displayOrder     Int       @default(0)
+  isFeatured       Boolean   @default(true)
+  isActive         Boolean   @default(true)
+  seoTitle         String?
+  seoDescription   String?
+  products         Product[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([isActive, displayOrder])
+  @@index([isFeatured, displayOrder])
+}
+
+model Product {
+  id                       String    @id @default(cuid())
+  slug                     String    @unique
+  categoryId               String
+  category                 Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name                     String
+  skuCode                  String?
+  shortDescription         String
+  description              String
+  imagesJson               Json      @default("[]")
+  fabricOptionsJson        Json      @default("[]")
+  colorsJson               Json      @default("[]")
+  sizesJson                Json      @default("[]")
+  customizationOptionsJson Json      @default("[]")
+  brandingOptionsJson      Json      @default("[]")
+  moq                      Int?
+  moqUnit                  String    @default("pieces")
+  moqNote                  String?
+  manufacturingSpecsJson   Json      @default("{}")
+  isFeatured               Boolean   @default(false)
+  isActive                 Boolean   @default(true)
+  displayOrder             Int       @default(0)
+  seoTitle                 String?
+  seoDescription           String?
+  inquiries                Inquiry[]
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  @@index([categoryId, isActive, displayOrder])
+  @@index([isFeatured, isActive])
+}
+
+model Inquiry {
+  id                        String                  @id @default(cuid())
+  referenceCode             String                  @unique
+  type                      InquiryType             @default(QUOTE)
+  buyerName                 String
+  companyName               String
+  businessEmail             String
+  country                   String
+  phoneWhatsapp             String
+  productCategory           String?
+  productName               String?
+  productId                 String?
+  product                   Product?                @relation(fields: [productId], references: [id], onDelete: SetNull)
+  estimatedQuantity         String?
+  customizationRequirements String?
+  targetDeliveryDate        String?
+  additionalInfo            String?
+  attachmentFileId          String?
+  attachmentFile            StoredFile?             @relation("InquiryAttachment", fields: [attachmentFileId], references: [id], onDelete: SetNull)
+  attachmentName            String?
+  status                    InquiryStatus           @default(NEW)
+  internalNotes             String?
+  emailNotificationStatus   EmailNotificationStatus @default(SKIPPED_NOT_CONFIGURED)
+  emailNotificationDetail   String?
+  ipHash                    String?
+  createdAt                 DateTime                @default(now())
+  updatedAt                 DateTime                @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([businessEmail])
+}
+
+model StoredFile {
+  id        String            @id @default(cuid())
+  filename  String
+  mimeType  String
+  sizeBytes Int
+  data      Bytes
+  purpose   StoredFilePurpose @default(PRODUCT_IMAGE)
+  inquiries Inquiry[]         @relation("InquiryAttachment")
+  createdAt DateTime          @default(now())
+
+  @@index([purpose, createdAt])
+}
+
+model CmsSection {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  title       String
+  subtitle    String?
+  contentJson Json     @default("{}")
+  updatedAt   DateTime @updatedAt
+}
+
+model CompanySettings {
+  id                     String   @id @default("default")
+  companyName            String   @default("Nexora International Exports")
+  tagline                String   @default("Your Product Team in India.")
+  businessEmail          String   @default("info@nexoraexports.com")
+  whatsappNumber         String   @default("+91 98765 43210")
+  phoneDisplay           String   @default("+91 98765 43210")
+  addressLine            String   @default("Apparel Manufacturing & Export Unit (Editable in Admin)")
+  cityState              String   @default("India")
+  country                String   @default("India")
+  linkedinUrl            String?
+  instagramUrl           String?
+  youtubeUrl             String?
+  facebookUrl            String?
+  notificationEmailsJson Json     @default("[]")
+  ga4MeasurementId       String?
+  gscVerificationCode    String?
+  turnstileSiteKey       String?
+  updatedAt              DateTime @updatedAt
+}
